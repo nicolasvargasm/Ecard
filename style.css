@@ -1,0 +1,52 @@
+:root{--cyan:#33d9cc;--green:#40cc8c;--dark:#0a2633;--muted:#bfe6e6}
+*{box-sizing:border-box;margin:0}
+html{-webkit-text-size-adjust:100%}
+body{min-height:100vh;min-height:100dvh;background:#06161d;font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:#fff;display:flex;justify-content:center}
+
+/* Pantalla de celular (iPhone 14 Pro = 393 x 852) */
+.card{
+  width:100%;max-width:393px;min-height:100vh;min-height:100dvh;
+  padding:calc(12px + env(safe-area-inset-top)) 16px calc(12px + env(safe-area-inset-bottom));
+  background:linear-gradient(180deg,#0f5c66,#08242f);
+  display:flex;flex-direction:column;align-items:center;justify-content:space-between;gap:10px
+}
+.photo{width:88px;height:88px;border-radius:50%;border:3px solid var(--cyan);object-fit:cover;flex:none}
+.head{display:flex;align-items:center;gap:12px;width:100%}
+.logo{flex:none;width:56px;height:56px;border-radius:14px;border:2px solid var(--cyan);background:#fff;object-fit:cover}
+.who{flex:1;min-width:0}
+.who h1{font-size:16px;line-height:1.2}
+.who p{font-size:11px;color:var(--muted);margin-top:3px;line-height:1.3}
+.qr{flex:none;display:block;width:104px;height:104px;border-radius:10px;overflow:hidden}
+.qr img{display:block;width:100%;height:100%}
+
+.links{display:flex;flex-direction:column;gap:6px;width:100%}
+.btn{text-decoration:none;color:var(--dark);font-weight:600;transition:transform .15s,filter .15s}
+.btn:hover{transform:translateY(-2px);filter:brightness(1.07)}
+.btn:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.btn.big{display:flex;align-items:center;gap:12px;padding:6px 18px;min-height:44px;border-radius:16px}
+.btn.big svg{flex:none;width:20px;height:20px}
+.lbl{display:flex;flex-direction:column;min-width:0;line-height:1.2}
+.lbl strong{font-size:14px}
+.lbl small{font-size:11px;font-weight:500;opacity:.8;overflow-wrap:anywhere}
+.gh{background:#fff}.li{background:var(--cyan)}.ma{background:var(--green)}
+
+h2{font-size:16px;text-align:center}
+ol{list-style:none;padding:0;width:100%;display:flex;flex-direction:column;gap:6px}
+.p{display:flex;align-items:center;gap:10px;padding:6px 10px;border-radius:14px;background:rgba(255,255,255,.08);border:1px solid rgba(51,217,204,.25)}
+.n{flex:none;width:28px;height:28px;border-radius:50%;background:var(--cyan);color:var(--dark);font-weight:700;font-size:13px;display:grid;place-items:center}
+.t{flex:1;min-width:0}
+.t b{display:block;font-size:13px}
+.t span{display:block;font-size:11px;color:var(--muted);margin-top:1px}
+.acts{display:flex;gap:4px}
+.sm{display:inline-block;padding:7px 11px;border-radius:999px;font-size:12px;text-align:center;min-height:32px}
+.repo{background:var(--cyan)}.live{background:var(--green)}
+
+/* Pantallas muy bajitas: deja hacer scroll en vez de apretar */
+@media (max-height:760px){.card{justify-content:flex-start;gap:14px}}
+
+/* Computador: tarjeta centrada con forma de celular */
+@media (min-width:500px){
+  body{align-items:center;padding:24px}
+  .card{min-height:852px;max-width:393px;border-radius:36px;border:1.5px solid rgba(51,217,204,.35)}
+}
+@media (prefers-reduced-motion:reduce){.btn{transition:none}}
